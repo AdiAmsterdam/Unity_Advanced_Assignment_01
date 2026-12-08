@@ -22,9 +22,14 @@ public class MovementController : MonoBehaviour
         {
             if (TryGetNavMeshPosition(out Vector3 targetPosition))
             {
-                if(selectedCharacter) selectedCharacter.SelectMovingPoint(targetPosition);
+                if(selectedCharacter) 
+                    selectedCharacter.SelectMovingPoint(targetPosition);
             }
         }
+
+        if (Input.GetMouseButtonDown(0))
+            if(selectedCharacter && !selectedCharacter.IsMoving) 
+                selectedCharacter.CallCompanion();
     }
 
     private bool TryGetNavMeshPosition(out Vector3 navMeshPoint)

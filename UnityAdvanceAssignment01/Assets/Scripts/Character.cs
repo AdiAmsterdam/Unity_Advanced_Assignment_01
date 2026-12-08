@@ -4,14 +4,15 @@ using UnityEngine.EventSystems;
 
 public class Character : MonoBehaviour
 {
+    [SerializeField] private Companion companion;
+    [SerializeField] private Transform companionPosToPlayer;
     [SerializeField] private NavMeshAgent agent;
-    private bool isMoving = false;
-
+    public bool IsMoving{get; private set;}
     void Update()
     {
-        if(!agent.pathPending || !isMoving) return;
-        if( agent.remainingDistance <= agent.stoppingDistance) 
-            isMoving = false;
+        if(agent.remainingDistance <= agent.stoppingDistance) 
+            IsMoving = false;
+        if(!agent.pathPending || !IsMoving) return;
     }
 
     public void SelectMovingPoint(Vector3 targetPosition)
@@ -24,6 +25,13 @@ public class Character : MonoBehaviour
             return;
         }
     
-        isMoving = agent.SetPath(path);
+        IsMoving = agent.SetPath(path);
     }
+
+    public void CallCompanion()
+    {
+        transform.forward = companion.transform.position - transform.position;
+        companion.GoTo(companionPosToPlayer.position);
+    }
+
 }
