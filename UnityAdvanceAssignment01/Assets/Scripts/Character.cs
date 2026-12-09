@@ -7,9 +7,15 @@ public class Character : MonoBehaviour
     [SerializeField] private Companion companion;
     [SerializeField] private Transform companionPosToPlayer;
     [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private Animator animator;
     public bool IsMoving{get; private set;}
+    
     void Update()
     {
+        //update speed in animator
+        animator.SetFloat("Speed", agent.velocity.magnitude/agent.speed);
+        //animator.SetFloat("AnimSpeed", 1+agent.velocity.magnitude/agent.speed);
+        
         if(agent.remainingDistance <= agent.stoppingDistance) 
             IsMoving = false;
         if(!agent.pathPending || !IsMoving) return;
