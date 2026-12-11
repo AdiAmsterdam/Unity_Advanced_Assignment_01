@@ -1,4 +1,3 @@
-using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -13,15 +12,20 @@ public class UI : MonoBehaviour
         companion.hasArrived += ShowMessage;
     }
 
-    private IEnumerator MessageTimer()
+    private void Update()
     {
-        popUpText.enabled = true;
-        yield return new WaitForSeconds(3f);
-        popUpText.enabled = false;
+        if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
+            popUpText.enabled = false;
+    }
+
+    private void OnDestroy()
+    {
+        if (companion)
+            companion.hasArrived -= ShowMessage;
     }
     
     private void ShowMessage()
     {
-        StartCoroutine(MessageTimer());
+        popUpText.enabled = true;
     }
 }

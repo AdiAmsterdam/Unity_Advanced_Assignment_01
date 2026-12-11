@@ -5,7 +5,6 @@ using UnityEngine.EventSystems;
 public class Character : MonoBehaviour
 {
     [SerializeField] private Companion companion;
-    [SerializeField] private Transform companionPosToPlayer;
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Animator animator;
     public bool IsMoving{get; private set;}
@@ -37,7 +36,7 @@ public class Character : MonoBehaviour
     public void CallCompanion()
     {
         transform.forward = companion.transform.position - transform.position;
-        companion.GoTo(companionPosToPlayer.position);
+        companion.GoTo(transform);
     }
 
 }
