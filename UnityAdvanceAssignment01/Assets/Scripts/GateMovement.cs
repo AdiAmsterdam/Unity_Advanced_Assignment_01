@@ -18,7 +18,6 @@ public class GateMovement : MonoBehaviour
             if (CompareTag(gateTag))
             {
                 yield return MoveToY(endPos);
-
                 yield return new WaitForSeconds(pauseSeconds);
 
                 yield return MoveToY(startPos);
@@ -27,7 +26,6 @@ public class GateMovement : MonoBehaviour
             else if (CompareTag(doorTag))
             {
                 yield return MoveToX(endPos);
-
                 yield return new WaitForSeconds(pauseSeconds);
 
                 yield return MoveToX(startPos);
@@ -58,8 +56,19 @@ public class GateMovement : MonoBehaviour
             transform.position = position;
             yield return null;
         }
+
         Vector3 finalPosition = transform.position;
         finalPosition.x = targetX;
         transform.position = finalPosition;
+        /*while (Mathf.Abs(transform.position.x - targetX) > 0.01f)
+        {
+            Vector3 position = transform.position;
+            position.x = Mathf.MoveTowards(position.x, targetX, speed * Time.deltaTime);
+            transform.position = position;
+            yield return null;
+        }
+        Vector3 finalPosition = transform.position;
+        finalPosition.x = targetX;
+        transform.position = finalPosition;*/
     }
 }
