@@ -10,7 +10,9 @@ public class Companion : MonoBehaviour
     public UnityAction hasArrived;
     private const string WALKABLE = "Walkable";
     private const string DOG_OBSTACLE = "DogObstacles";
+    private const string DOG_MUD = "DogMud";
     private const int DOG_WALKABLE_COST = 3;
+    private const int DOG_MUD_COST = 2;
     private const int DOG_OBSTACLE_COST = 1;
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Animator animator;
@@ -29,6 +31,7 @@ public class Companion : MonoBehaviour
 
         agent.SetAreaCost(NavMesh.GetAreaFromName(WALKABLE), DOG_WALKABLE_COST);
         agent.SetAreaCost(NavMesh.GetAreaFromName(DOG_OBSTACLE), DOG_OBSTACLE_COST);
+        agent.SetAreaCost(NavMesh.GetAreaFromName(DOG_MUD), DOG_MUD_COST);
     }
 
     void Update()

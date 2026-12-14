@@ -13,10 +13,10 @@ NavMeshProjectSettings:
     cost: 2
   - name: DogObstacles
     cost: 5
-  - name: 
-    cost: 1
-  - name: 
-    cost: 1
+  - name: DogMud
+    cost: 3
+  - name: Sloped
+    cost: -1
   - name: 
     cost: 1
   - name: 

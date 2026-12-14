@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.EventSystems;
@@ -7,8 +8,17 @@ public class Character : MonoBehaviour
     [SerializeField] private Companion companion;
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Animator animator;
-    public bool IsMoving{get; private set;}
     
+    private const string SLOPED = "Sloped";
+    private const int HUMAN_SLOPED_COST = -1;
+    
+    public bool IsMoving{get; private set;}
+
+    private void Awake()
+    {
+        agent.SetAreaCost(NavMesh.GetAreaFromName(SLOPED), HUMAN_SLOPED_COST);
+    }
+
     void Update()
     {
         //update speed in animator
